@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy One Month Anniversary Diku💕</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    text-align: center;
+    color: white;
+    overflow-x: hidden;
+}
+
+/* Popup */
+.popup {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+}
+
+.popup-content {
+    background: white;
+    color: #ff4e50;
+    padding: 30px;
+    border-radius: 20px;
+    max-width: 350px;
+}
+
+.popup-content button {
+    margin-top: 15px;
+    padding: 8px 20px;
+    border: none;
+    border-radius: 20px;
+    background: #ff4e50;
+    color: white;
+    cursor: pointer;
+}
+
+/* Main */
+.container {
+    padding: 20px;
+    margin-top: 40px;
+}
+
+.typing {
+    max-width: 500px;
+    margin: 20px auto;
+    min-height: 60px;
+}
+
+.photo img {
+    width: 90%;
+    max-width: 350px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.countdown {
+    margin-top: 20px;
+    font-size: 1.2rem;
+}
+
+button {
+    margin-top: 15px;
+    padding: 10px 25px;
+    border: none;
+    border-radius: 25px;
+    background: white;
+    color: #ff4e50;
+    cursor: pointer;
+}
+
+/* Hearts */
+.heart {
+    position: fixed;
+    bottom: -10px;
+    font-size: 20px;
+    animation: floatUp 6s linear infinite;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-100vh);
+        opacity: 0;
+    }
+}
+
+canvas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Love Letter Popup -->
+<div class="popup" id="popup">
+    <div class="popup-content">
+        <h2>💌 For Diku💕</h2>
+        <p>This one month with you has been the happiest time of my life ❤️</p>
+        <button onclick="closePopup()">Open My Heart 💖</button>
+    </div>
+</div>
+
+<div class="container">
+    <h1>Happy One Month Anniversary Diku💕</h1>
+
+    <div class="typing" id="typing"></div>
+
+    <div class="photo">
+        <img src="photo.jpg" alt="Our Photo">
+    </div>
+
+    <div class="countdown">
+        ⏳ Countdown to Our Next Month:
+        <div id="timer"></div>
+    </div>
+
+    <button onclick="startConfetti()">Celebrate 🎉</button>
+    <br>
+    <button onclick="playMusic()">🎵 Play Our Song</button>
+</div>
+
+<!-- Hidden YouTube Player -->
+<iframe id="musicFrame"
+width="0" height="0"
+src=""
+frameborder="0"
+allow="autoplay">
+</iframe>
+
+<canvas id="confetti"></canvas>
+
+<script>
+
+/* Close Popup */
+function closePopup(){
+    document.getElementById("popup").style.display = "none";
+}
+
+/* Typing */
+const message = "Diku💕, every smile of yours makes my world brighter. This month has been magical and I can't wait for many more memories together. 💖✨";
+let i = 0;
+function typeWriter(){
+    if(i < message.length){
+        document.getElementById("typing").innerHTML += message.charAt(i);
+        i++;
+        setTimeout(typeWriter, 50);
+    }
+}
+window.onload = typeWriter;
+
+/* Countdown */
+const futureDate = new Date();
+futureDate.setDate(futureDate.getDate() + 30);
+
+setInterval(function(){
+    const now = new Date().getTime();
+    const distance = futureDate - now;
+
+    const days = Math.floor(distance / (1000*60*60*24));
+    const hours = Math.floor((distance / (1000*60*60)) % 24);
+    const minutes = Math.floor((distance / 1000 / 60) % 60);
+    const seconds = Math.floor((distance / 1000) % 60);
+
+    document.getElementById("timer").innerHTML =
+        days+"d "+hours+"h "+minutes+"m "+seconds+"s";
+},1000);
+
+/* Hearts */
+function createHeart(){
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random()*100+"vw";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),6000);
+}
+setInterval(createHeart,500);
+
+/* Confetti */
+const canvas = document.getElementById("confetti");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+let pieces=[];
+
+function startConfetti(){
+    for(let i=0;i<150;i++){
+        pieces.push({
+            x: Math.random()*canvas.width,
+            y: Math.random()*canvas.height,
+            size: Math.random()*8+2,
+            speed: Math.random()*3+2,
+            color:`hsl(${Math.random()*360},100%,70%)`
+        });
+    }
+    animate();
+}
+
+function animate(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    pieces.forEach(p=>{
+        ctx.fillStyle=p.color;
+        ctx.fillRect(p.x,p.y,p.size,p.size);
+        p.y+=p.speed;
+        if(p.y>canvas.height)p.y=0;
+    });
+    requestAnimationFrame(animate);
+}
+
+/* 🎵 Play Jaise Mera Tu */
+function playMusic(){
+    document.getElementById("musicFrame").src =
+    "https://www.youtube.com/embed/6vKucgAeF_Q?autoplay=1&loop=1&playlist=6vKucgAeF_Q";
+}
+
+</script>
+
+</body>
+</html>
